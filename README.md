@@ -15,52 +15,74 @@ This git repo is used as a starting point for running and configuring OpenC3 COS
 4. After approximately 2 minutes, open a web browser to http://localhost:2900
    - If you run "docker ps", you can watch until the openc3-cosmos-init container completes, at which point the system should be fully configured and ready to use.
 
-> [!IMPORTANT]
-> Before exposing COSMOS to the network please read the [Opening to the Network](./NetworkConfiguration.md) document.
->
+## What I done
+This setup runs MediaMTX for RTSP rebroadcasting/recording and OpenC3 COSMOS to provide a UI/commands to switch which stream is routed to a stable “live” output.
 
-## Run without the Demo project
+* **Two input streams** published into MediaMTX:
 
-1. Edit .env and remove the OPENC3_DEMO line
-2. If you have already ran with the demo also uninstall the demo plugin from the Admin tool.
+  * `/cam1`
+  * `/cam2`
+* One stable output path viewers use:
 
-## Upgrade to a Specific Version
+  * `/live`
+* A COSMOS **plugin/target** (`MEDIAMTX`) that sends HTTP API commands to MediaMTX to switch the source feeding `/live`.
 
-See [Upgrading](https://docs.openc3.com/docs/getting-started/upgrading) for more information.
+## COSMOS Login
+* URL: http://localhost:2900
+* Password: 12345678
 
-1. Stop OpenC3
-   - On Linux/Mac: `./openc3.sh stop`
-   - On Windows: `openc3.bat stop`
-2. Upgrade to the requested version
-   - On Linux/Mac: `./openc3.sh upgrade v6.9.2`
-   - On Windows: `openc3.bat upgrade v6.9.2`
-3. Start OpenC3
-   - On Linux/Mac: `./openc3.sh run`
-   - On Windows: `openc3.bat run`
+## MediaMTX configuration
 
-## Change all default credentials and secrets
+MediaMTX exposes:
 
-1. Edit .env and change:
-   1. SECRET_KEY_BASE
-   2. OPENC3_SERVICE_PASSWORD
-   3. OPENC3_REDIS_PASSWORD
-   4. OPENC3_BUCKET_PASSWORD
-   5. OPENC3_SR_REDIS_PASSWORD
-   6. OPENC3_SR_BUCKET_PASSWORD
-2. Edit ./openc3-redis/users.acl and change the password for each account. Note passwords for openc3/scriptrunner must match the REDIS passwords in the .env file:
-   1. openc3
-   2. admin
-   3. scriptrunner
-3. Edit any passwords in compose.yaml
+* RTSP: `8554`
+* API: `9997`
 
-Passwords stored in `./openc3-redis/users.acl` use a sha256 hash.
-To generate a new hash use the following method, and then copy / paste into users.acl
+Your `mediamtx.yml` enables the API and internal auth (`admin/admin`).
+
+
+## Watch the “live” output
+
+Viewers always use the stable output:
+
+* RTSP: `rtsp://admin:admin@localhost:8554/live`
+
+* Via Web: http://localhost:8888/live/
+
+## Switching the stream
+
+### A) Switch via MediaMTX API (curl)
+
+Switch `/live` to cam1:
 
 ```bash
-echo -n 'adminpassword' | openssl dgst -sha256
-SHA2-256(stdin)= 749f09bade8aca755660eeb17792da880218d4fbdc4e25fbec279d7fe9f65d70
+curl -u admin:admin -X PATCH \
+  -H "Content-Type: application/json" \
+  -d '{"source":"rtsp://admin:admin@127.0.0.1:8554/cam1"}' \
+  http://localhost:9997/v3/config/paths/patch/live
 ```
 
-## Documentation
+Switch `/live` to cam2:
 
-- [Opening to the Network](./NetworkConfiguration.md) - Open COSMOS to the network with SSL/TLS
+```bash
+curl -u admin:admin -X PATCH \
+  -H "Content-Type: application/json" \
+  -d '{"source":"rtsp://admin:admin@127.0.0.1:8554/cam2"}' \
+  http://localhost:9997/v3/config/paths/patch/live
+```
+
+### B) Switch via COSMOS
+
+1. Open COSMOS UI (default):
+
+   * `http://localhost:2900`
+2. Go to **Command Sender**
+3. Target: `MEDIAMTX`
+4. Send:
+
+   * `SWITCH_TO_CAM1` or `SWITCH_TO_CAM2`
+
+
+## Recording
+
+Recording is handled by MediaMTX (configured in `mediamtx.yml`) and written under the recordings volume (e.g. `./recordings/...`). Switches are recorded as they happen in the `/live` stream timeline.
