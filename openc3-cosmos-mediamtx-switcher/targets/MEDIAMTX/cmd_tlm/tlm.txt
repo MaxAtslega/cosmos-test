@@ -1,0 +1,20 @@
+TELEMETRY MEDIAMTX API_OK BIG_ENDIAN "API OK response"
+  ACCESSOR HttpAccessor JsonAccessor
+  APPEND_ITEM STATUS 0 STRING "status"
+    KEY $.status
+
+TELEMETRY MEDIAMTX API_ERR BIG_ENDIAN "API Error response"
+  ACCESSOR HttpAccessor JsonAccessor
+  APPEND_ITEM STATUS 0 STRING "status"
+    KEY $.status
+  APPEND_ITEM ERROR 0 STRING "error"
+    KEY $.error
+
+TELEMETRY MEDIAMTX PATH_CONF BIG_ENDIAN "Path configuration (mystream)"
+  ACCESSOR HttpAccessor JsonAccessor
+  APPEND_ITEM NAME 0 STRING "path name"
+    KEY $.name
+  APPEND_ITEM SOURCE 0 STRING "current source"
+    KEY $.source
+  APPEND_ITEM RECORD 0 STRING "record enabled"
+    KEY $.record

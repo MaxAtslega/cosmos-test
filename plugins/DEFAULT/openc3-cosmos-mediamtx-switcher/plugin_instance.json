@@ -1,0 +1,53 @@
+{
+  "name": "openc3-cosmos-mediamtx-switcher-1.0.0.gem__0",
+  "variables": {
+    "mediamtx_target_name": {
+      "value": "MEDIAMTX"
+    },
+    "mediamtx_host": {
+      "value": "mediamtx"
+    },
+    "mediamtx_api_port": {
+      "value": "9997"
+    },
+    "mediamtx_user": {
+      "value": "admin"
+    },
+    "mediamtx_pass": {
+      "value": "admin"
+    },
+    "mediamtx_live_path": {
+      "value": "live"
+    }
+  },
+  "plugin_txt_lines": [
+    "# MediaMTX stream switcher plugin",
+    "",
+    "VARIABLE mediamtx_target_name MEDIAMTX",
+    "VARIABLE mediamtx_host mediamtx",
+    "VARIABLE mediamtx_api_port 9997",
+    "VARIABLE mediamtx_user admin",
+    "VARIABLE mediamtx_pass admin",
+    "VARIABLE mediamtx_live_path live",
+    "",
+    "# Target",
+    "TARGET MEDIAMTX <%= mediamtx_target_name %>",
+    "",
+    "# HTTP client interface to MediaMTX API",
+    "# (host + port inside the docker network)",
+    "INTERFACE <%= mediamtx_target_name %>_INT openc3/interfaces/http_client_interface.py <%= mediamtx_host %> <%= mediamtx_api_port %> HTTP",
+    "  MAP_TARGET <%= mediamtx_target_name %>"
+  ],
+  "needs_dependencies": true,
+  "store_id": null,
+  "title": "OpenC3 openc3-cosmos-mediamtx-switcher plugin",
+  "description": "openc3-cosmos-mediamtx-switcher plugin for deployment to OpenC3",
+  "keywords": null,
+  "licenses": [
+    "MIT"
+  ],
+  "homepage": "https://github.com/OpenC3/cosmos",
+  "repository": null,
+  "img_path": null,
+  "updated_at": 1769632813179297286
+}

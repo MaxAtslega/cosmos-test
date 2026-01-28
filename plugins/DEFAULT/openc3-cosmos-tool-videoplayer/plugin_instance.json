@@ -1,0 +1,28 @@
+{
+  "name": "openc3-cosmos-tool-videoplayer-1.1.0.gem__0",
+  "variables": {},
+  "plugin_txt_lines": [
+    "TOOL videoplayer \"Video Player\"",
+    "  INLINE_URL main.js",
+    "  ICON mdi-video-box",
+    "",
+    "# WIDGET VIDEOPLAYER"
+  ],
+  "needs_dependencies": false,
+  "store_id": 9,
+  "title": "Video Player Tool",
+  "description": "This plugin provides COSMOS 6 with an integrated video player capable of playing back most common video file types, as well as HLS streams. Included is the top-level tool and a widget that can be used in TlmViewer screens.",
+  "keywords": [
+    "tool",
+    "video",
+    "streaming"
+  ],
+  "licenses": [
+    "AGPL-3.0-only",
+    "Nonstandard"
+  ],
+  "homepage": "https://github.com/OpenC3/openc3-cosmos-tool-videoplayer",
+  "repository": null,
+  "img_path": "gems/openc3-cosmos-tool-videoplayer-1.1.0/public/store_img.png",
+  "updated_at": 1769630000870130002
+}

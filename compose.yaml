@@ -21,6 +21,60 @@
 # if purchased from OpenC3, Inc.
 
 services:
+  #  MediaMTX container
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: mediamtx
+    restart: unless-stopped
+
+    ports:
+      - "8554:8554/tcp"
+      - "8000-8007:8000-8007/udp"
+      - "1935:1935/tcp"
+
+      - "8888:8888/tcp"
+      - "8889:8889/tcp"
+
+      - "9997:9997/tcp"
+      - "9996:9996/tcp"
+
+    volumes:
+      - ./mediamtx/mediamtx.yml:/mediamtx.yml:ro
+      - ./recordings:/recordings
+  cam1_publisher:
+    image: jrottenberg/ffmpeg:6.1-alpine
+    container_name: cam1_publisher
+    restart: unless-stopped
+    depends_on:
+      - mediamtx
+    command: >
+      -re
+      -f lavfi -i testsrc=size=1280x720:rate=30
+      -f lavfi -i sine=frequency=440
+      -c:v libx264 -preset veryfast -tune zerolatency -pix_fmt yuv420p
+      -c:a aac -b:a 128k
+      -f rtsp -rtsp_transport tcp
+      rtsp://admin:admin@mediamtx:8554/cam1
+
+  cam2_publisher:
+    image: jrottenberg/ffmpeg:6.1-alpine
+    container_name: cam2_publisher
+    restart: unless-stopped
+    depends_on:
+      - mediamtx
+    command: >
+      -re
+      -f lavfi -i testsrc=size=1280x720:rate=30
+      -f lavfi -i sine=frequency=880
+      -c:v libx264 -preset veryfast -tune zerolatency -pix_fmt yuv420p
+      -c:a aac -b:a 128k
+      -f rtsp -rtsp_transport tcp
+      rtsp://admin:admin@mediamtx:8554/cam2
+
+
+
+
+
   openc3-minio:
     user: "${OPENC3_USER_ID:-1001}:${OPENC3_GROUP_ID:-1001}"
     image: "${OPENC3_REGISTRY}/${OPENC3_NAMESPACE}/openc3-minio${OPENC3_IMAGE_SUFFIX}:${OPENC3_TAG}"
@@ -288,6 +342,8 @@ services:
       - OPENC3_SR_BUCKET_PASSWORD=${OPENC3_SR_BUCKET_PASSWORD}
     env_file:
       - .env
+
+  
 
 volumes:
   # openc3-tsdb-v: {}

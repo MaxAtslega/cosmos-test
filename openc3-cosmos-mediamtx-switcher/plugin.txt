@@ -1,0 +1,16 @@
+# MediaMTX stream switcher plugin
+
+VARIABLE mediamtx_target_name MEDIAMTX
+VARIABLE mediamtx_host mediamtx
+VARIABLE mediamtx_api_port 9997
+VARIABLE mediamtx_user admin
+VARIABLE mediamtx_pass admin
+VARIABLE mediamtx_live_path live
+
+# Target
+TARGET MEDIAMTX <%= mediamtx_target_name %>
+
+# HTTP client interface to MediaMTX API
+# (host + port inside the docker network)
+INTERFACE <%= mediamtx_target_name %>_INT openc3/interfaces/http_client_interface.py <%= mediamtx_host %> <%= mediamtx_api_port %> HTTP
+  MAP_TARGET <%= mediamtx_target_name %>

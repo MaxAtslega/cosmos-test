@@ -1,0 +1,32 @@
+COMMAND MEDIAMTX SWITCH_TO_CAM1 BIG_ENDIAN "Switch mystream to cam1"
+  ACCESSOR HttpAccessor JsonAccessor
+  PARAMETER HTTP_METHOD 0 0 DERIVED nil nil "POST"
+  PARAMETER HTTP_PATH 0 0 DERIVED nil nil "/v3/config/paths/replace/live"
+  PARAMETER HTTP_PACKET 0 0 DERIVED nil nil "API_OK"
+  PARAMETER HTTP_ERROR_PACKET 0 0 DERIVED nil nil "API_ERR"
+  PARAMETER HTTP_HEADER_AUTH 0 0 DERIVED nil nil "Basic YWRtaW46YWRtaW4="
+    KEY Authorization
+  TEMPLATE '{"source":"rtsp://admin:admin@localhost:8554/cam1"}'
+  APPEND_PARAMETER SOURCE 0 STRING "rtsp://admin:admin@host.docker.internal:8554/cam1" "source url"
+    KEY $.source
+
+COMMAND MEDIAMTX SWITCH_TO_CAM2 BIG_ENDIAN "Switch mystream to cam2"
+  ACCESSOR HttpAccessor JsonAccessor
+  PARAMETER HTTP_METHOD 0 0 DERIVED nil nil "POST"
+  PARAMETER HTTP_PATH 0 0 DERIVED nil nil "/v3/config/paths/replace/live"
+  PARAMETER HTTP_PACKET 0 0 DERIVED nil nil "API_OK"
+  PARAMETER HTTP_ERROR_PACKET 0 0 DERIVED nil nil "API_ERR"
+  PARAMETER HTTP_HEADER_AUTH 0 0 DERIVED nil nil "Basic YWRtaW46YWRtaW4="
+    KEY Authorization
+  TEMPLATE '{"source":"rtsp://admin:admin@localhost:8554/cam2"}'
+  APPEND_PARAMETER SOURCE 0 STRING "rtsp://admin:admin@host.docker.internal:8554/cam2" "source url"
+    KEY $.source
+
+COMMAND MEDIAMTX GET_LIVE_PATH_CONF BIG_ENDIAN "Get current config of live"
+  ACCESSOR HttpAccessor JsonAccessor
+  PARAMETER HTTP_METHOD 0 0 DERIVED nil nil "GET"
+  PARAMETER HTTP_PATH 0 0 DERIVED nil nil "/v3/config/paths/get/live"
+  PARAMETER HTTP_PACKET 0 0 DERIVED nil nil "PATH_CONF"
+  PARAMETER HTTP_ERROR_PACKET 0 0 DERIVED nil nil "API_ERR"
+  PARAMETER HTTP_HEADER_AUTH 0 0 DERIVED nil nil "Basic YWRtaW46YWRtaW4="
+    KEY Authorization

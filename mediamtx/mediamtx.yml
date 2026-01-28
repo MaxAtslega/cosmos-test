@@ -1,0 +1,40 @@
+logLevel: info
+
+api: yes
+apiAddress: :9997
+playback: yes
+playbackAddress: :9996
+
+authMethod: internal
+authInternalUsers:
+  - user: admin
+    pass: admin
+    ips: []
+    permissions:
+      - action: api
+      - action: metrics
+      - action: pprof
+      - action: playback
+      - action: read
+      - action: publish
+
+
+paths:
+  cam1: {}
+  cam2: {}
+
+
+  live:
+    source: rtsp://admin:admin@mediamtx:8554/cam1
+    sourceOnDemand: yes
+
+    # Recording
+    record: yes
+    recordPath: /recordings/%path/%Y-%m-%d_%H-%M-%S-%f
+    recordFormat: fmp4
+    recordPartDuration: 1s
+    recordSegmentDuration: 1h
+    recordDeleteAfter: 0s
+
+  all_others:
+    record: no
